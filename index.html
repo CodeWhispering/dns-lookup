@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Consulta DNS: registros A, AAAA, MX, TXT, CAA, SOA e mais; análise de SPF, DMARC, DKIM, MTA-STS e CAA; comparação entre servidores para ver a propagação." />
+    <meta name="theme-color" content="#f6f6fb" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Consulta DNS</title>
+  </head>
+  <body data-state="carregando">
+    <header class="top">
+      <img src="/favicon.svg" alt="" width="36" height="36" />
+      <div>
+        <h1>Consulta DNS</h1>
+        <p>Registros de um domínio, a configuração de e-mail (SPF, DMARC, DKIM) e se uma mudança já chegou aos servidores.</p>
+      </div>
+    </header>
+    <main class="main">
+      <form class="ask" id="ask">
+        <label class="field field--grow">Domínio ou IP <input id="name" required spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="exemplo.com.br" /></label>
+        <label class="field">Servidor DNS <select id="server"></select></label>
+        <label class="field" id="custom-wrap" hidden>IP do servidor <input id="custom" spellcheck="false" autocomplete="off" placeholder="1.1.1.1 ou 10.0.0.2:53" /></label>
+        <button class="btn" id="go">Consultar</button>
+      </form>
+      <div class="examples" id="examples" hidden></div>
+
+      <nav class="tabs" role="tablist" aria-label="Tipo de análise">
+        <button role="tab" id="tab-rec" aria-controls="p-rec" aria-selected="true">Registros</button>
+        <button role="tab" id="tab-mail" aria-controls="p-mail" aria-selected="false">E-mail e certificados</button>
+        <button role="tab" id="tab-prop" aria-controls="p-prop" aria-selected="false">Propagação</button>
+      </nav>
+
+      <section class="panel" id="p-rec" role="tabpanel" aria-labelledby="tab-rec">
+        <fieldset class="types" id="types"><legend class="sr-only">Tipos de registro</legend></fieldset>
+        <div id="rec-out" class="out"><p class="muted">Digite um domínio (ou um IP, para o DNS reverso) e clique em Consultar.</p></div>
+      </section>
+
+      <section class="panel" id="p-mail" role="tabpanel" aria-labelledby="tab-mail" hidden>
+        <div id="mail-out" class="out"><p class="muted">Confere MX, SPF (com a contagem de consultas), DMARC, DKIM nos seletores mais comuns, MTA-STS, TLS-RPT e CAA.</p></div>
+      </section>
+
+      <section class="panel" id="p-prop" role="tabpanel" aria-labelledby="tab-prop" hidden>
+        <div class="row"><label class="field">Tipo <select id="prop-type"></select></label><p class="muted small">Consulta o mesmo registro em cada servidor da lista. Respostas diferentes = a mudança ainda não chegou a todos (esperam o TTL vencer).</p></div>
+        <div id="prop-out" class="out"></div>
+      </section>
+    </main>
+    <footer class="foot">Consultas feitas pelo servidor deste painel. O DKIM só é encontrado se o seletor estiver entre os mais comuns.</footer>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
