@@ -2,7 +2,7 @@
 
 # Consulta DNS
 
-[![Testes](https://github.com/NullVulp/dns-lookup/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/dns-lookup/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/dns-lookup/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/dns-lookup/actions/workflows/testes.yml)
 
 Consulta os registros de um domínio:
 - **A, AAAA, CNAME, MX, NS, TXT, CAA, SOA, SRV** e **PTR** (DNS reverso de um IP);

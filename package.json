@@ -17,7 +17,7 @@
   "bin": {
     "dns-consulta": "bin/dns-consulta.js"
   },
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "engines": {
     "node": ">=20"
